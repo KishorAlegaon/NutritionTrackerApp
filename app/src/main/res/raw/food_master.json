@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Boiled Egg",
+    "category": "breakfast",
+    "calories": 70,
+    "protein": 6.0,
+    "fiber": 0.0,
+    "unit": "count"
+  },
+  {
+    "id": 2,
+    "name": "Chapati",
+    "category": "lunch",
+    "calories": 120,
+    "protein": 3.0,
+    "fiber": 2.0,
+    "unit": "count"
+  },
+  {
+    "id": 3,
+    "name": "Upma",
+    "category": "breakfast",
+    "calories": 180,
+    "protein": 4.0,
+    "fiber": 2.5,
+    "unit": "grams"
+  }
+]
