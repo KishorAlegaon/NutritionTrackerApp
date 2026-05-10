@@ -14,4 +14,16 @@ object FoodRepository {
         val type = object : TypeToken<List<FoodItemModel>>() {}.type
         return Gson().fromJson(json, type)
     }
+
+    fun getFoodsForSlot(
+        context: Context,
+        slot: MealSlot
+    ): List<FoodItemModel> {
+
+        val allFoods = loadFoods(context)
+
+        return allFoods.filter {
+            it.category.equals(slot.name.lowercase(), ignoreCase = true)
+        }
+    }
 }

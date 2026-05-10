@@ -2,28 +2,55 @@
   {
     "id": 1,
     "name": "Boiled Egg",
+
     "category": "breakfast",
-    "calories": 70,
+
+    "calories": 70.0,
     "protein": 6.0,
     "fiber": 0.0,
-    "unit": "count"
+
+    "carbs": 0.6,
+    "fat": 5.0,
+
+    "unit": "count",
+
+    "preferredSlots": ["BREAKFAST"],
+    "secondarySlots": ["SNACK"]
   },
   {
     "id": 2,
     "name": "Chapati",
+
     "category": "lunch",
-    "calories": 120,
+
+    "calories": 120.0,
     "protein": 3.0,
     "fiber": 2.0,
-    "unit": "count"
+
+    "carbs": 20.0,
+    "fat": 3.0,
+
+    "unit": "count",
+
+    "preferredSlots": ["LUNCH"],
+    "secondarySlots": ["DINNER"]
   },
   {
     "id": 3,
     "name": "Upma",
+
     "category": "breakfast",
-    "calories": 180,
+
+    "calories": 180.0,
     "protein": 4.0,
     "fiber": 2.5,
-    "unit": "grams"
+
+    "carbs": 30.0,
+    "fat": 5.0,
+
+    "unit": "grams",
+
+    "preferredSlots": ["BREAKFAST"],
+    "secondarySlots": ["SNACK"]
   }
 ]

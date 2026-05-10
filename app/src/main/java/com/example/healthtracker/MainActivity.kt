@@ -384,10 +384,10 @@ fun LogScreen(
                     eveningList.sumOf { it.calories } +
                     nightList.sumOf { it.calories }
 
-        TimeSlot("Morning", morningList)
-        TimeSlot("Afternoon", afternoonList)
-        TimeSlot("Evening", eveningList)
-        TimeSlot("Night", nightList)
+        TimeSlot(MealSlot.BREAKFAST, items = morningList)
+        TimeSlot(MealSlot.LUNCH, items = afternoonList)
+        TimeSlot(MealSlot.SNACK, items = eveningList)
+        TimeSlot(MealSlot.DINNER, items = nightList)
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -410,7 +410,7 @@ fun LogScreen(
 }
 @Composable
 fun TimeSlot(
-    slot: String,
+    slot: MealSlot,
     items: MutableList<LogItem>
 ) {
 
@@ -418,7 +418,7 @@ fun TimeSlot(
     var isDeleteMode by remember { mutableStateOf(false) }
     var inputText by remember { mutableStateOf("") }
     val context = LocalContext.current
-    val foods = FoodRepository.loadFoods(context)
+    val foods = FoodRepository.getFoodsForSlot(context, slot)
 
     Card(
         modifier = Modifier
@@ -441,7 +441,7 @@ fun TimeSlot(
             ) {
 
                 Text(
-                    text = slot,
+                    text = slot.name,
                     style = MaterialTheme.typography.titleMedium
                 )
 
@@ -523,7 +523,7 @@ fun TimeSlot(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     // 🔹 Food Buttons
-                    val foods = FoodRepository.loadFoods(context)
+                    val foods = FoodRepository.getFoodsForSlot(context, slot)
                     FoodTileSection(foods, items)
 
                     Spacer(modifier = Modifier.height(8.dp))
